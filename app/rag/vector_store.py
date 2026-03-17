@@ -1,6 +1,7 @@
 import structlog
 from langchain_openai import OpenAIEmbeddings
 from langchain_postgres import PGEngine, PGVectorStore
+from sqlalchemy.exc import ProgrammingError
 
 from app.config import settings
 
@@ -22,12 +23,18 @@ def get_pg_engine(postgres_url: str) -> PGEngine:
 
 
 async def init_vector_store(engine: PGEngine, embeddings: OpenAIEmbeddings) -> PGVectorStore:
-    await engine.ainit_vectorstore_table(
-        table_name=TABLE_NAME,
-        vector_size=VECTOR_SIZE,
-        overwrite_existing=False,
-    )
-    logger.info("vector_store_table_ready", table=TABLE_NAME)
+    try:
+        await engine.ainit_vectorstore_table(
+            table_name=TABLE_NAME,
+            vector_size=VECTOR_SIZE,
+            overwrite_existing=False,
+        )
+    except ProgrammingError as e:
+        if "already exists" not in str(e):
+            raise
+        logger.info("vector_store_table_exists", table=TABLE_NAME)
+    else:
+        logger.info("vector_store_table_ready", table=TABLE_NAME)
     return await PGVectorStore.create(
         engine=engine,
         table_name=TABLE_NAME,
