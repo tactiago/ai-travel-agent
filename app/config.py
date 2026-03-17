@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,4 +23,16 @@ class Settings(BaseSettings):
     rag_top_k: int = 4
 
 
-settings = Settings()  # type: ignore[call-arg]
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()  # type: ignore[call-arg]
+
+
+class _SettingsProxy:
+    """Lazy proxy that defers Settings instantiation until first attribute access."""
+
+    def __getattr__(self, name: str) -> object:
+        return getattr(get_settings(), name)
+
+
+settings: Settings = _SettingsProxy()  # type: ignore[assignment]
