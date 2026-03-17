@@ -2,16 +2,23 @@ import structlog
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
+from app.agents.nodes.context import format_history_for_prompt, get_recent_history
 from app.agents.state import AgentState
 from app.config import settings
 
 logger = structlog.get_logger()
 
 SYNTHESIZER_SYSTEM_PROMPT = """\
-You are a travel assistant synthesizer. You have received answers from two sources: \
-a FAQ knowledge base and a web search. Consolidate both into a single, coherent, \
+You are a travel assistant synthesizer. You have received answers from one or two sources: \
+a FAQ knowledge base and/or a web search. Consolidate into a single, coherent, \
 and helpful answer. Remove redundancies and present the information clearly. \
-Always respond in Portuguese."""
+Consider the conversation history to ensure your answer is contextually relevant \
+to any follow-up questions. Always respond in Portuguese. \
+Output only the final answer—no JSON, reasoning, or metadata.
+
+When the answer is long or structured (lists, multiple items, steps, prices by category), \
+use Markdown for better readability: **bold** for emphasis, - or numbered lists, ## for subheadings, \
+and tables when comparing options. Keep short single-sentence answers as plain text."""
 
 
 async def synthesizer_node(state: AgentState) -> dict:
@@ -24,11 +31,15 @@ async def synthesizer_node(state: AgentState) -> dict:
             api_key=settings.openai_api_key,
         )
 
+        history = get_recent_history(state["messages"])
+        history_text = format_history_for_prompt(history)
+
         response = await llm.ainvoke(
             [
                 SystemMessage(content=SYNTHESIZER_SYSTEM_PROMPT),
                 HumanMessage(
                     content=(
+                        f"Conversation history:\n{history_text}\n\n"
                         f"FAQ response:\n{faq}\n\n"
                         f"Search response:\n{search}\n\n"
                         "Please consolidate these into a single answer."

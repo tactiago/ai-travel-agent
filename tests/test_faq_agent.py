@@ -1,6 +1,5 @@
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from langchain_core.documents import Document
 from langchain_core.messages import AIMessage, HumanMessage
 
 from app.agents.nodes.faq import create_faq_node
@@ -16,7 +15,14 @@ async def test_faq_node_returns_response(mock_vector_store):
         "search_response": None,
     }
 
-    with patch("app.agents.nodes.faq.ChatOpenAI") as mock_llm_cls:
+    with (
+        patch(
+            "app.agents.nodes.faq.rewrite_query_with_context",
+            new_callable=AsyncMock,
+            return_value="Qual o limite de bagagem?",
+        ),
+        patch("app.agents.nodes.faq.ChatOpenAI") as mock_llm_cls,
+    ):
         mock_llm_cls.return_value.ainvoke = AsyncMock(
             return_value=AIMessage(content="O limite de bagagem de mão é 10kg.")
         )

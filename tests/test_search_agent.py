@@ -21,6 +21,11 @@ async def test_search_node_returns_response():
     )
 
     with (
+        patch(
+            "app.agents.nodes.search.rewrite_query_with_context",
+            new_callable=AsyncMock,
+            return_value="Preço de voos para Paris",
+        ),
         patch("app.agents.nodes.search.get_tavily_tool", return_value=mock_tool),
         patch("app.agents.nodes.search.ChatOpenAI") as mock_llm_cls,
     ):
