@@ -120,44 +120,39 @@ Testes cobrem: endpoints HTTP, router (faq/search/out_of_scope), FAQ agent, Sear
 
 ---
 
-## Implementações em relação ao teste técnico (PDF)
+## Implementação
 
-O PDF especifica uma API REST multi-agent com LangGraph, onde um **Orchestrator** decide qual agente (ou ambos) responde e consolida a resposta. Abaixo, como cada requisito foi implementado.
+### Arquitetura multi-agent
 
-### Arquitetura multi-agent (Orchestrator)
-
-O **Router** atua como orquestrador: usa GPT-4o-mini com `with_structured_output(RouteDecision)` para classificar a intenção em `faq`, `search` ou `both`. O **Synthesizer** consolida as respostas quando há FAQ e/ou Search. O grafo é um `StateGraph(AgentState)` com `add_conditional_edges` para rotear dinamicamente. O estado (`AgentState`) inclui `messages` (com reducer `add_messages`), `route`, `faq_response` e `search_response`.
+O **Router** funciona como orquestrador: usa GPT-4o-mini com saída estruturada (`RouteDecision`) para classificar a intenção em `faq`, `search`, `both` ou `out_of_scope`. O **Synthesizer** consolida as respostas quando há FAQ e/ou Search. O grafo é um `StateGraph(AgentState)` com `add_conditional_edges` para rotear dinamicamente. O estado inclui `messages` (reducer `add_messages`), `route`, `faq_response` e `search_response`.
 
 ### FAQ Agent (RAG)
 
-Base de conhecimento em **PostgreSQL + pgvector** (`langchain-postgres`). Documentos `.txt` (LATAM, Gol, Azul) são carregados, divididos com `RecursiveCharacterTextSplitter` (800 chars, 200 overlap) e vetorizados com `text-embedding-3-small`. O FAQ Agent faz `asimilarity_search` com top-k=4, monta um prompt com o contexto recuperado e gera a resposta com o LLM. A ingestão é automática no startup; `get_ingested_sources()` consulta a tabela para ignorar documentos já presentes.
+Base de conhecimento em **PostgreSQL + pgvector** (`langchain-postgres`). Documentos `.txt` das companhias aéreas são carregados, divididos com `RecursiveCharacterTextSplitter` (800 chars, 200 overlap) e vetorizados com `text-embedding-3-small`. O FAQ Agent faz `asimilarity_search` com top-k=4, monta um prompt com o contexto recuperado e gera a resposta com o LLM. A ingestão é automática no startup; `get_ingested_sources()` consulta a tabela para ignorar documentos já presentes.
 
 ### Search Agent (Web Search)
 
-Usa **Tavily** (`TavilySearchResults` do `langchain-community`) como tool de busca. O agente invoca `tool.ainvoke({"query": ...})`, recebe os resultados e os sumariza com o LLM para responder em português. Ideal para preços, status de voos, promoções e notícias em tempo real.
+Usa **Tavily** (`TavilySearchResults`) como tool de busca. O agente invoca `tool.ainvoke({"query": ...})`, recebe os resultados e os sumariza com o LLM para responder em português. Ideal para preços, status de voos, promoções e notícias em tempo real.
 
-### Persistência de sessão (Redis)
+### Persistência de sessão
 
-**Obrigatório no PDF:** `langgraph-checkpoint-redis`. O `AsyncRedisSaver` é instanciado no lifespan do FastAPI com `from_conn_string(redis_url)` e usado como `checkpointer` no `graph.compile()`. O `session_id` do request vira `thread_id` no config (`configurable: { thread_id }`), permitindo retomar conversas. O Redis sobe no Docker Compose junto da aplicação.
+`langgraph-checkpoint-redis` mantém o estado da conversa. O `AsyncRedisSaver` é instanciado no lifespan do FastAPI e usado como `checkpointer` no `graph.compile()`. O `session_id` do request vira `thread_id` no config, permitindo retomar conversas entre requisições.
 
-### Endpoints REST
+### API REST
 
-- **POST /chat** — Recebe `{"session_id": "...", "message": "..."}`, retorna `{"session_id", "message", "agent_used"}`. Implementação síncrona com `graph.ainvoke()`.
-- **POST /chat/stream** — Mesmo body, resposta via **SSE** (diferencial). Usa `sse-starlette`, `graph.astream(stream_mode=["updates", "messages"])` e emite eventos `step_start`, `step_complete`, `message`, `done`, `error` para o frontend acompanhar o pipeline em tempo real.
+- **POST /chat** — Resposta síncrona: recebe `{"session_id", "message"}`, retorna `{"session_id", "message", "agent_used"}`.
+- **POST /chat/stream** — Resposta via **SSE**: usa `graph.astream(stream_mode=["updates", "messages"])` e emite eventos `step_start`, `step_complete`, `message`, `done`, `error` para o frontend acompanhar o pipeline em tempo real.
 
-### Diferenciais implementados
+### Principais diferenciais
 
-- **Streaming SSE** — Resposta token a token, com visibilidade de qual nó está executando.
+- **Streaming SSE** — Resposta token a token, com visibilidade de qual nó está executando (Router → Agent → Synthesizer).
+- **Limites de escopo** — O Router aplica boundaries: perguntas fora do tema (ex.: matemática, receitas) recebem uma mensagem explicando o que o assistente pode responder.
+- **Contexto de conversa** — Query rewriting e histórico nos prompts permitem perguntas de acompanhamento ("E a bagagem?", "De onde para onde?") sem repetir o contexto.
+- **Respostas em Markdown** — Listas, tabelas e formatação estruturada nas respostas longas; o frontend renderiza com `react-markdown`.
+- **Frontend React** — Chat com streaming, pipeline colapsável e renderização de Markdown.
 - **Testes** — pytest + pytest-asyncio, mocks para LLM/vector store/Tavily, `MemorySaver` no lugar do Redis para testes isolados.
 - **Logging estruturado** — structlog com formato console ou JSON.
-- **Tipagem forte** — Pydantic em schemas (ChatRequest, ChatResponse, HealthResponse), RouteDecision e modelos de estado.
-
-### Extensões além do PDF
-
-- **Rota `out_of_scope`** — Boundaries no Router para perguntas fora do tema; resposta fixa explicando o escopo.
-- **Contexto de conversa** — Query rewriting e histórico nos prompts para perguntas de acompanhamento.
-- **Respostas em Markdown** — Formatação estruturada nas respostas longas.
-- **Frontend React** — Chat com streaming, pipeline colapsável e renderização de Markdown.
+- **Tipagem forte** — Pydantic em schemas e modelos de estado.
 
 ---
 
