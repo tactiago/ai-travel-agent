@@ -1,35 +1,30 @@
 # Blis AI Travel Assistant
 
-Assistente de viagem multi-agente construído com **FastAPI**, **LangGraph** e **GPT-4o-mini**, com RAG via **pgvector** e busca em tempo real via **Tavily**.
+Assistente de viagem multi-agente com **FastAPI**, **LangGraph**, **GPT-4o-mini**, RAG (pgvector) e busca em tempo real (Tavily).
 
-## Índice
+## Configuração e Execução
 
-- [Visão Geral](#visão-geral)
-- [Arquitetura](#arquitetura)
-- [Estrutura do Projeto](#estrutura-do-projeto)
-- [Pré-requisitos](#pré-requisitos)
-- [Configuração e Execução](#configuração-e-execução)
-- [Variáveis de Ambiente](#variáveis-de-ambiente)
-- [Endpoints da API](#endpoints-da-api)
-- [Ingestão de Documentos](#ingestão-de-documentos)
-- [Testes](#testes)
-- [Como usei IA no desenvolvimento](#como-usei-ia-no-desenvolvimento)
+**Pré-requisitos:** Docker, Docker Compose, chaves de API OpenAI e Tavily.
+
+```bash
+git clone <repo-url>
+cd blis-ai-tech-test
+
+cp .env.example .env
+# Edite .env e preencha OPENAI_API_KEY e TAVILY_API_KEY
+
+docker compose up --build
+```
+
+Na primeira execução, a **ingestão dos documentos** da base de conhecimento (RAG) ocorre automaticamente no startup da aplicação. Documentos já ingeridos são ignorados nas próximas execuções.
+
+**Acesse a aplicação em http://localhost:3000** para interagir com o chat.
 
 ---
 
-## Visão Geral
-
-Este projeto implementa uma API de assistente de viagem que utiliza múltiplos agentes especializados orquestrados pelo LangGraph. O sistema é capaz de:
-
-- **Responder perguntas frequentes** sobre políticas de bagagem, check-in e documentação de viagem usando RAG (Retrieval-Augmented Generation) com base de conhecimento vetorizada no PostgreSQL (pgvector)
-- **Buscar informações em tempo real** como preços de passagens, status de voos e promoções via Tavily Search
-- **Combinar ambas as fontes** quando a pergunta exige conhecimento interno e dados atualizados
-- **Manter contexto de sessão** com persistência de estado no Redis via `langgraph-checkpoint-redis`
-- **Transmitir respostas em tempo real** token a token via Server-Sent Events (SSE)
-
 ## Arquitetura
 
-O sistema segue uma arquitetura de orquestração baseada em grafo de estados (StateGraph do LangGraph):
+O sistema usa um grafo de estados (LangGraph) com roteamento condicional:
 
 ```mermaid
 graph TD
@@ -39,12 +34,14 @@ graph TD
     Router -->|route = faq| FAQ["FAQ Agent<br/>(RAG + pgvector)"]
     Router -->|route = search| Search["Search Agent<br/>(Tavily)"]
     Router -->|route = both| FAQ
+    Router -->|route = out_of_scope| OOS["Out of Scope"]
 
     FAQ -->|route = both| Search
     FAQ -->|route = faq| Synth["Synthesizer"]
     Search --> Synth
 
     Synth -->|AIMessage| API
+    OOS -->|AIMessage| API
     API -->|JSON ou SSE| Client
 
     subgraph Infraestrutura
@@ -56,301 +53,128 @@ graph TD
     API -.->|checkpoint / sessão| Redis
 ```
 
-### Fluxo de Decisão do Router
+| Rota | Quando | Agente(s) |
+|------|--------|-----------|
+| `faq` | Políticas de bagagem, check-in, documentação | FAQ Agent → Synthesizer |
+| `search` | Preços, status de voos, promoções em tempo real | Search Agent → Synthesizer |
+| `both` | Pergunta mista (políticas + dados atuais) | FAQ → Search → Synthesizer |
+| `out_of_scope` | Pergunta fora do tema (ex.: matemática) | Resposta fixa explicando o escopo |
 
-O **Router Node** utiliza GPT-4o-mini com structured output (Pydantic) para classificar a intenção do usuário em três rotas:
+**Persistência:** Redis (`langgraph-checkpoint-redis`) mantém o estado da conversa por `session_id`.
 
-| Rota | Quando é acionada | Agente(s) executado(s) |
-|------|-------------------|----------------------|
-| `faq` | Políticas de bagagem, check-in, documentação, regras de companhias aéreas | FAQ Agent → Synthesizer |
-| `search` | Informações em tempo real, preços, voos, notícias | Search Agent → Synthesizer |
-| `both` | Pergunta mista que se beneficia de ambas as fontes | FAQ Agent → Search Agent → Synthesizer |
+### Limites de Escopo
 
-### Persistência de Sessão
+O Router aplica boundaries na primeira interpretação. O assistente responde apenas sobre **viagens aéreas** (bagagem, check-in, documentação, preços, status de voos, regras de companhias). Perguntas claramente fora do escopo recebem uma mensagem explicando o que o assistente pode responder.
 
-O estado do grafo (histórico de mensagens, rota escolhida, respostas parciais) é persistido no **Redis** via `AsyncRedisSaver`, permitindo que conversas sejam retomadas pelo `session_id`.
+### Contexto de Conversa
 
-## Estrutura do Projeto
+Perguntas de acompanhamento ("E a bagagem?", "De onde para onde?") são tratadas com histórico: um módulo de **query rewriting** reescreve a pergunta com o contexto antes de buscar no RAG ou na web. Router, FAQ, Search e Synthesizer recebem as últimas 10 mensagens.
 
-```
-├── app/
-│   ├── main.py                    # App FastAPI, lifespan e endpoints
-│   ├── config.py                  # Configurações com pydantic-settings (lazy loading)
-│   ├── models/
-│   │   └── schemas.py             # Modelos Pydantic (request/response)
-│   ├── agents/
-│   │   ├── state.py               # AgentState (TypedDict do LangGraph)
-│   │   ├── graph.py               # Definição do StateGraph e compilação
-│   │   └── nodes/
-│   │       ├── router.py          # Classificação de intenção
-│   │       ├── faq.py             # RAG com pgvector
-│   │       ├── search.py          # Busca web com Tavily
-│   │       └── synthesizer.py     # Consolidação de respostas
-│   ├── rag/
-│   │   ├── vector_store.py        # Setup do PGVectorStore
-│   │   └── ingest.py              # Carregamento e split de documentos
-│   ├── tools/
-│   │   └── web_search.py          # Wrapper do TavilySearchResults
-│   └── core/
-│       ├── logging.py             # Configuração do structlog
-│       └── deps.py                # Dependências FastAPI (graph singleton)
-├── knowledge_base/
-│   └── documents/                 # Documentos de políticas de bagagem
-│       ├── latam_bagagem.txt
-│       ├── gol_bagagem.txt
-│       └── azul_bagagem.txt
-├── scripts/
-│   └── ingest_documents.py        # Script de ingestão de documentos
-├── tests/
-│   ├── conftest.py                # Fixtures (mock vector store, graph, async client)
-│   ├── test_api.py                # Testes dos endpoints HTTP
-│   ├── test_router.py             # Testes do Router Node
-│   ├── test_faq_agent.py          # Testes do FAQ Agent
-│   ├── test_search_agent.py       # Testes do Search Agent
-│   └── test_rag.py                # Testes do pipeline de ingestão
-├── docker-compose.yml             # 3 serviços: app, redis, postgres
-├── Dockerfile                     # Multi-stage build (Python 3.12-slim)
-└── pyproject.toml                 # Dependências e configuração de ferramentas
-```
+### Respostas em Markdown
 
-## Pré-requisitos
+Respostas longas ou estruturadas usam Markdown (listas, tabelas, negrito). O frontend renderiza com `react-markdown` e `remark-gfm`.
 
-- **Docker** e **Docker Compose** instalados
-- Chave de API da **OpenAI** (`OPENAI_API_KEY`)
-- Chave de API do **Tavily** (`TAVILY_API_KEY`)
+---
 
-## Configuração e Execução
+## Frontend
 
-### 1. Clonar o repositório
+Interface de chat em **React 19**, **Vite**, **TypeScript** e **shadcn/ui**, servida por nginx no container `web`. O nginx faz proxy de `/api/*` para o FastAPI, eliminando CORS.
 
-```bash
-git clone <repo-url>
-cd blis-ai-tech-test
-```
+- Streaming token a token via SSE
+- Chevron colapsável ao lado de "Blis" exibe as etapas do pipeline (Router → Agent → Synthesizer)
+- Renderização de Markdown nas respostas
 
-### 2. Criar o arquivo `.env`
+---
 
-```bash
-cp .env.example .env   # se existir, ou criar manualmente:
-```
+## API
 
-```dotenv
-OPENAI_API_KEY=sk-...
-TAVILY_API_KEY=tvly-...
-```
+- `POST /chat` — Resposta síncrona
+- `POST /chat/stream` — Resposta em streaming (SSE)
+- `GET /health` — Status dos serviços
 
-### 3. Subir os serviços com Docker Compose
+Corpo da requisição: `{"session_id": "uuid", "message": "texto"}`. Ver exemplos com `curl` no código ou documentação OpenAPI em `/docs`.
 
-```bash
-docker compose up --build
-```
-
-Isso irá iniciar três containers:
-
-| Serviço | Porta | Descrição |
-|---------|-------|-----------|
-| `app` | 8000 | API FastAPI |
-| `redis` | 6379 | Persistência de sessão (LangGraph checkpointer) |
-| `postgres` | 5432 | Vector store pgvector (RAG) |
-
-A API estará disponível em `http://localhost:8000`.
-
-### 4. Ingerir documentos na base de conhecimento
-
-Após os containers estarem rodando, execute o script de ingestão para vetorizar os documentos de FAQ:
-
-```bash
-docker compose exec app python scripts/ingest_documents.py
-```
-
-Este script carrega os arquivos `.txt` da pasta `knowledge_base/documents/`, divide em chunks e armazena os embeddings no PostgreSQL.
-
-### 5. Verificar a saúde dos serviços
-
-```bash
-curl http://localhost:8000/health
-```
-
-Resposta esperada:
-
-```json
-{
-  "status": "healthy",
-  "redis": "ok",
-  "postgres": "ok"
-}
-```
-
-## Variáveis de Ambiente
-
-| Variável | Obrigatória | Padrão | Descrição |
-|----------|:-----------:|--------|-----------|
-| `OPENAI_API_KEY` | Sim | — | Chave de API da OpenAI |
-| `OPENAI_MODEL` | Não | `gpt-4o-mini` | Modelo LLM para geração de texto |
-| `EMBEDDING_MODEL` | Não | `text-embedding-3-small` | Modelo de embeddings (dimensão 1536) |
-| `TAVILY_API_KEY` | Sim | — | Chave de API do Tavily Search |
-| `REDIS_URL` | Não | `redis://localhost:6379` | URL de conexão do Redis |
-| `POSTGRES_URL` | Não | `postgresql+psycopg://blis:blis_secret@localhost:5432/blis_ai` | URL de conexão do PostgreSQL |
-| `LOG_LEVEL` | Não | `INFO` | Nível de log (`DEBUG`, `INFO`, `WARNING`, `ERROR`) |
-| `LOG_FORMAT` | Não | `console` | Formato de log (`console` ou `json`) |
-| `RAG_CHUNK_SIZE` | Não | `800` | Tamanho dos chunks para split de documentos |
-| `RAG_CHUNK_OVERLAP` | Não | `200` | Sobreposição entre chunks |
-| `RAG_TOP_K` | Não | `4` | Número de documentos retornados na busca por similaridade |
-
-> **Nota:** Ao rodar com Docker Compose, as URLs padrão do Redis e PostgreSQL apontam para os hostnames dos containers (`redis` e `postgres`). O arquivo `.env` é carregado automaticamente via `env_file` no `docker-compose.yml`.
-
-## Endpoints da API
-
-### `POST /chat` — Chat síncrono
-
-Envia uma mensagem e recebe a resposta completa.
-
-```bash
-curl -X POST http://localhost:8000/chat \
-  -H "Content-Type: application/json" \
-  -d '{
-    "session_id": "usuario-123",
-    "message": "Qual o limite de bagagem de mão na LATAM?"
-  }'
-```
-
-Resposta:
-
-```json
-{
-  "session_id": "usuario-123",
-  "message": "A LATAM permite uma bagagem de mão de até 10kg...",
-  "agent_used": "faq"
-}
-```
-
-### `POST /chat/stream` — Chat com streaming (SSE)
-
-Envia uma mensagem e recebe a resposta token a token via Server-Sent Events.
-
-```bash
-curl -N -X POST http://localhost:8000/chat/stream \
-  -H "Content-Type: application/json" \
-  -d '{
-    "session_id": "usuario-123",
-    "message": "Quanto custa uma passagem para Lisboa?"
-  }'
-```
-
-Eventos recebidos:
-
-```
-event: message
-data: {"token": "Atualmente", "agent": "search_agent"}
-
-event: message
-data: {"token": ", os preços", "agent": "search_agent"}
-
-...
-
-event: done
-data: {"status": "complete"}
-```
-
-### `GET /health` — Health check
-
-Verifica a conectividade com Redis e PostgreSQL.
-
-```bash
-curl http://localhost:8000/health
-```
+---
 
 ## Ingestão de Documentos
 
-A base de conhecimento (RAG) é alimentada por arquivos `.txt` na pasta `knowledge_base/documents/`. Atualmente contém políticas de bagagem de três companhias aéreas:
-
-- `latam_bagagem.txt`
-- `gol_bagagem.txt`
-- `azul_bagagem.txt`
-
-### Como funciona a ingestão
-
-1. Os arquivos `.txt` são carregados como `Document` do LangChain
-2. Cada documento é dividido em chunks com `RecursiveCharacterTextSplitter` (padrão: 800 caracteres com 200 de sobreposição)
-3. Os chunks são vetorizados com `text-embedding-3-small` (dimensão 1536) e armazenados na tabela `faq_documents` do PostgreSQL via pgvector
-
-### Executar a ingestão
+A base RAG usa arquivos `.txt` em `knowledge_base/documents/` (LATAM, Gol, Azul). A ingestão é automática no startup. Para reingestão manual:
 
 ```bash
 docker compose exec app python scripts/ingest_documents.py
 ```
 
-Para adicionar novos documentos, basta colocar arquivos `.txt` na pasta `knowledge_base/documents/` e executar o script novamente.
+---
 
 ## Testes
 
-O projeto utiliza **pytest** com **pytest-asyncio** para testes assíncronos. Os testes usam mocks para isolar a lógica dos agentes sem depender de APIs externas.
-
-### Executar os testes
-
 ```bash
-# Com o ambiente local configurado
 pip install -e ".[dev]"
 pytest -v
 
-# Ou via Docker
+# ou via Docker
 docker compose exec app pytest -v
 ```
 
-### Cobertura dos testes
+Testes cobrem: endpoints HTTP, router (faq/search/out_of_scope), FAQ agent, Search agent, out_of_scope node, pipeline RAG. Usam `MemorySaver` e mocks para rodar sem infraestrutura externa.
 
-| Arquivo de teste | O que testa |
-|-----------------|-------------|
-| `test_api.py` | Endpoints HTTP (POST /chat, GET /health, validação) |
-| `test_router.py` | Classificação de intenção (faq, search, fallback) |
-| `test_faq_agent.py` | Recuperação RAG e geração de resposta |
-| `test_search_agent.py` | Busca web e sumarização de resultados |
-| `test_rag.py` | Pipeline de ingestão (load, split, ingest) |
+---
 
-Os testes utilizam `MemorySaver` como checkpointer e `MagicMock` para o vector store, permitindo execução sem infraestrutura externa.
+## Implementações em relação ao teste técnico (PDF)
+
+O PDF especifica uma API REST multi-agent com LangGraph, onde um **Orchestrator** decide qual agente (ou ambos) responde e consolida a resposta. Abaixo, como cada requisito foi implementado.
+
+### Arquitetura multi-agent (Orchestrator)
+
+O **Router** atua como orquestrador: usa GPT-4o-mini com `with_structured_output(RouteDecision)` para classificar a intenção em `faq`, `search` ou `both`. O **Synthesizer** consolida as respostas quando há FAQ e/ou Search. O grafo é um `StateGraph(AgentState)` com `add_conditional_edges` para rotear dinamicamente. O estado (`AgentState`) inclui `messages` (com reducer `add_messages`), `route`, `faq_response` e `search_response`.
+
+### FAQ Agent (RAG)
+
+Base de conhecimento em **PostgreSQL + pgvector** (`langchain-postgres`). Documentos `.txt` (LATAM, Gol, Azul) são carregados, divididos com `RecursiveCharacterTextSplitter` (800 chars, 200 overlap) e vetorizados com `text-embedding-3-small`. O FAQ Agent faz `asimilarity_search` com top-k=4, monta um prompt com o contexto recuperado e gera a resposta com o LLM. A ingestão é automática no startup; `get_ingested_sources()` consulta a tabela para ignorar documentos já presentes.
+
+### Search Agent (Web Search)
+
+Usa **Tavily** (`TavilySearchResults` do `langchain-community`) como tool de busca. O agente invoca `tool.ainvoke({"query": ...})`, recebe os resultados e os sumariza com o LLM para responder em português. Ideal para preços, status de voos, promoções e notícias em tempo real.
+
+### Persistência de sessão (Redis)
+
+**Obrigatório no PDF:** `langgraph-checkpoint-redis`. O `AsyncRedisSaver` é instanciado no lifespan do FastAPI com `from_conn_string(redis_url)` e usado como `checkpointer` no `graph.compile()`. O `session_id` do request vira `thread_id` no config (`configurable: { thread_id }`), permitindo retomar conversas. O Redis sobe no Docker Compose junto da aplicação.
+
+### Endpoints REST
+
+- **POST /chat** — Recebe `{"session_id": "...", "message": "..."}`, retorna `{"session_id", "message", "agent_used"}`. Implementação síncrona com `graph.ainvoke()`.
+- **POST /chat/stream** — Mesmo body, resposta via **SSE** (diferencial). Usa `sse-starlette`, `graph.astream(stream_mode=["updates", "messages"])` e emite eventos `step_start`, `step_complete`, `message`, `done`, `error` para o frontend acompanhar o pipeline em tempo real.
+
+### Diferenciais implementados
+
+- **Streaming SSE** — Resposta token a token, com visibilidade de qual nó está executando.
+- **Testes** — pytest + pytest-asyncio, mocks para LLM/vector store/Tavily, `MemorySaver` no lugar do Redis para testes isolados.
+- **Logging estruturado** — structlog com formato console ou JSON.
+- **Tipagem forte** — Pydantic em schemas (ChatRequest, ChatResponse, HealthResponse), RouteDecision e modelos de estado.
+
+### Extensões além do PDF
+
+- **Rota `out_of_scope`** — Boundaries no Router para perguntas fora do tema; resposta fixa explicando o escopo.
+- **Contexto de conversa** — Query rewriting e histórico nos prompts para perguntas de acompanhamento.
+- **Respostas em Markdown** — Formatação estruturada nas respostas longas.
+- **Frontend React** — Chat com streaming, pipeline colapsável e renderização de Markdown.
+
+---
 
 ## Como usei IA no desenvolvimento
 
-### Ferramenta utilizada
+**Modelos e fluxo:** A **principal implementação** foi feita com **Claude Opus 4.6** — arquitetura, agentes, RAG, streaming, integrações e frontend. Usei a skill de **brainstorming** do plugin Superpowers para planejar o design antes de codar. Para tarefas menores (ajustes, refatoração, testes pontuais), usei **Composer 1.5** para equilibrar custo e velocidade.
 
-**Cursor IDE** com **Claude (Opus)** como modelo principal de assistência.
+**Context7 (MCP):** Consulta de documentação atualizada de LangGraph, langchain-postgres e langgraph-checkpoint-redis. Essencial para APIs em evolução (ex.: PGVectorStore + PGEngine, `ainit_vectorstore_table`, `AsyncRedisSaver.asetup()`).
 
-### MCPs configurados
+**Exemplos técnicos de implementação com Opus 4.6:**
+- **StateGraph e conditional edges** — Definição do grafo, `_route_after_router` e `_route_after_faq`, integração com `add_messages` reducer e retorno parcial dos nodes (`{"route": ...}`, `{"faq_response": ...}`).
+- **Streaming SSE** — `astream(stream_mode=["updates", "messages"])`, unpacking de chunks `(message, metadata)`, filtragem por `langgraph_node`, eventos granulares para o frontend.
+- **AsyncRedisSaver** — Pattern de async context manager no lifespan, `await checkpointer.asetup()`, injeção do checkpointer no `build_graph`.
+- **RAG com pgvector** — `PGEngine.from_connection_string`, `ainit_vectorstore_table`, `PGVectorStore.create`, ingestão com skip de documentos já presentes.
+- **Query rewriting** — Módulo `context.py` com `rewrite_query_with_context` (LLM reescreve a pergunta com histórico) antes de RAG e Search.
+- **Frontend** — Scaffold React + Vite + shadcn/ui, hook `use-chat` com parsing SSE via `ReadableStream` e `TextDecoder`, nginx como proxy reverso.
 
-- **Context7** — Consulta de documentação atualizada de bibliotecas (LangGraph, langchain-postgres, langgraph-checkpoint-redis). Fundamental para lidar com APIs que mudam frequentemente entre versões.
-- **Playwright** — Testes e validação de comportamento no browser quando necessário.
-- **GitLens** — Visualização e navegação no histórico de alterações durante o desenvolvimento.
+**O que funcionou bem:** Velocidade de prototipação, Context7 para APIs atualizadas, debugging de integrações Docker e LangGraph.
 
-### Exemplos concretos de como a IA ajudou
-
-**Desenho da arquitetura multi-agente**
-A IA ajudou a definir a estrutura do StateGraph do LangGraph — a separação entre Router, FAQ Agent, Search Agent e Synthesizer, incluindo as conditional edges para o roteamento condicional entre `faq`, `search` e `both`. O diagrama de fluxo foi iterado em conversa até chegar na versão final.
-
-**Geração de código e estruturação do projeto**
-O scaffolding inicial do projeto (estrutura de pastas, `pyproject.toml`, Dockerfile multi-stage, `docker-compose.yml`) foi gerado com assistência da IA, acelerando significativamente o setup. A configuração do `pydantic-settings` com lazy loading via proxy também foi sugerida pela IA para evitar erros de importação circular.
-
-**Integração com langchain-postgres e pgvector**
-A integração com `PGEngine` e `PGVectorStore` do `langchain-postgres` exigiu consultas ao Context7 para obter a API correta, já que a biblioteca mudou a interface entre versões. A IA ajudou a navegar essas mudanças e gerar o código compatível com a versão mais recente.
-
-**Configuração do AsyncRedisSaver**
-A persistência de sessão com `langgraph-checkpoint-redis` foi configurada com auxílio da IA, especialmente o pattern de async context manager no lifespan do FastAPI e a chamada ao `asetup()`.
-
-**Streaming SSE**
-A implementação do endpoint de streaming com `sse-starlette` e `astream(stream_mode="messages")` do LangGraph foi desenvolvida em conjunto com a IA, incluindo o tratamento de chunks (tuple unpacking de message + metadata) e os eventos de `done`/`error`.
-
-**Testes com mocks assíncronos**
-A estrutura de testes com `pytest-asyncio`, `AsyncMock`, `MagicMock` e `MemorySaver` como substituto do Redis checkpointer foi sugerida e refinada pela IA, garantindo que os testes rodem sem dependências externas.
-
-### O que funcionou bem
-
-- **Velocidade de prototipação** — A IA acelerou drasticamente a criação do boilerplate e das integrações
-- **Consulta de APIs atualizadas via Context7** — Evitou erros causados por documentação desatualizada no treinamento do modelo
-- **Debugging de integrações** — A IA ajudou a diagnosticar problemas de conexão entre serviços no Docker Compose e incompatibilidades de versões de bibliotecas
-- **Refatoração iterativa** — Mudanças estruturais (como mover de `PGVector` para `PGVectorStore` com `PGEngine`) foram realizadas de forma segura com assistência da IA
-
-### O que precisou de correção manual
-
-- **Tipos e assinaturas de funções** — Em alguns casos, a IA gerou código com assinaturas de métodos que não correspondiam à versão exata da biblioteca instalada, exigindo ajustes manuais após consultar a documentação
-- **Configuração do Docker Compose** — O healthcheck do PostgreSQL e a ordem de dependências (`depends_on` com `condition: service_healthy`) precisaram de ajuste fino manual
-- **Structured output do LangGraph** — O formato exato de retorno dos nodes (dicts parciais do estado) e a interação com o `add_messages` reducer exigiram experimentação manual para funcionar corretamente
-- **Tratamento de edge cases no streaming** — A filtragem de chunks válidos no SSE (verificar se é tuple, se tem content, etc.) precisou de iteração manual com testes reais
+**Ajustes manuais:** Tipos e assinaturas (versões de libs), healthcheck do Postgres, edge cases no streaming (chunks sem `content`, ordem de eventos).
