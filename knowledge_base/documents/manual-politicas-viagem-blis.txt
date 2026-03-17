@@ -1,0 +1,361 @@
+Manual de Políticas de Viagem — BLIS AI
+
+Guia Completo para Agências e Passageiros
+Versão 2.1 — Janeiro de 2025 | Uso interno e para parceiros credenciados
+
+ÍNDICE
+1. Políticas de Bagagem — pág. 2
+2. Documentação para Viagem — pág. 6
+3. Check-in e Embarque — pág. 10
+4. Remarcação e Cancelamento — pág. 13
+5. Reembolsos — pág. 16
+6. Itens Especiais e Restrições — pág. 19
+7. Passageiros com Necessidades Especiais — pág. 22
+8. Programas de Fidelidade — pág. 24
+9. Conexões e Escalas — pág. 26
+10. Responsabilidades e Contatos — pág. 28
+
+================================================================================
+1. POLÍTICAS DE BAGAGEM
+================================================================================
+
+As regras de bagagem variam conforme a companhia aérea, a classe tarifária contratada e o destino. Este capítulo apresenta as diretrizes gerais aplicadas pelas principais companhias que operam no Brasil, bem como orientações para situações especiais.
+
+=== 1.1 BAGAGEM DE MÃO ===
+
+A bagagem de mão é aquela transportada na cabine do avião pelo próprio passageiro. As dimensões e peso máximos permitidos são controlados rigorosamente nas portas de embarque.
+
+TABELA — Bagagem de Mão por Companhia:
+- LATAM: 115 cm (C+L+A) | 10 kg | 1 mala + 1 item pessoal
+- GOL: 115 cm (C+L+A) | 10 kg | 1 mala + 1 item pessoal
+- Azul: 115 cm (C+L+A) | 10 kg (Top/TudoAzul Gold: 14 kg) | 1 mala + 1 item pessoal
+- American Airlines: 114 cm (C+L+A) | Não especificado | 1 mala + 1 item pessoal
+- Copa Airlines: 114 cm (C+L+A) | 10 kg | 1 mala + 1 item pessoal
+- Air France/KLM: 115 cm (C+L+A) | 12 kg | 1 mala + 1 item pessoal
+- TAP Air Portugal: 115 cm (C+L+A) | 10 kg | 1 mala + 1 item pessoal
+
+Obs.: O item pessoal (bolsa, mochila pequena, laptop bag) deve caber sob o assento da frente. Medicamentos, itens de uso médico e alimentos para bebês são permitidos adicionalmente mediante comprovação.
+
+=== 1.2 BAGAGEM DESPACHADA — FRANQUIAS POR CLASSE ===
+
+A franquia de bagagem despachada está diretamente vinculada à classe tarifária adquirida. Passageiros em tarifas promocionais (Light, Basic, Promo) frequentemente não têm direito à bagagem despachada incluída, sendo necessária a compra avulsa.
+
+TABELA — Franquias por Companhia e Classe:
+- LATAM: Econômica básica — Sem inclusão | Econômica flex — 1 x 23 kg | Executiva — 2 x 32 kg | Primeira Classe — 3 x 32 kg
+- GOL: Econômica básica — Sem inclusão | Econômica flex — 1 x 23 kg | Executiva — 2 x 32 kg | Primeira Classe — —
+- Azul: Econômica básica — Sem inclusão | Econômica flex — 1 x 23 kg | Executiva — 2 x 32 kg | Primeira Classe — —
+- American Airlines (doméstico EUA): Econômica básica — Sem inclusão | Econômica flex — 1 x 23 kg | Executiva — 2 x 32 kg | Primeira Classe — 3 x 32 kg
+- Copa Airlines: Econômica básica — 1 x 23 kg | Econômica flex — 1 x 23 kg | Executiva — 2 x 32 kg | Primeira Classe — —
+- Air France/KLM: Econômica básica — Sem inclusão | Econômica flex — 1 x 23 kg | Executiva — 2 x 32 kg | Primeira Classe — 3 x 32 kg
+- TAP Air Portugal: Econômica básica — Sem inclusão | Econômica flex — 1 x 23 kg | Executiva — 2 x 32 kg | Primeira Classe — —
+
+=== 1.3 EXCESSO DE BAGAGEM ===
+
+O excesso de bagagem ocorre quando o passageiro ultrapassa o número de volumes franqueados, o peso por volume ou as dimensões máximas permitidas. As taxas são cobradas no momento do check-in e variam conforme a rota.
+
+TABELA — Taxas de Excesso:
+- LATAM: Doméstico R$ 180–R$ 260 | Internacional USD 100–USD 200 | Peso extra R$ 15/kg
+- GOL: Doméstico R$ 150–R$ 250 | Internacional USD 80–USD 175 | Peso extra R$ 15/kg
+- Azul: Doméstico R$ 150–R$ 250 | Internacional USD 80–USD 175 | Peso extra R$ 12/kg
+- American Airlines: Doméstico USD 35 (1ª mala) | Internacional USD 35–USD 100 | Peso extra USD 7/kg
+
+Recomendação: sempre oriente o passageiro a adquirir a franquia adicional com antecedência pelo site ou app da companhia, pois os valores são em média 30% a 50% mais baratos do que no aeroporto.
+
+=== 1.4 ITENS PROIBIDOS NA BAGAGEM ===
+
+Itens proibidos em qualquer tipo de bagagem (ANAC e normas IATA):
+• Explosivos, fogos de artifício e sinalizadores de qualquer tipo
+• Gases comprimidos (inflamáveis, tóxicos ou não inflamáveis) — exceto itens médicos com autorização prévia
+• Líquidos inflamáveis: combustíveis, solventes, tintas e vernizes
+• Substâncias radioativas e materiais infecciosos
+• Substâncias corrosivas: ácidos, alcalinos e mercúrio
+• Armas de fogo sem declaração prévia e autorização da companhia
+• Baterias de lítio com capacidade superior a 160 Wh
+
+Itens com restrições (permitidos com declaração ou limites):
+• Líquidos na bagagem de mão: máximo de 100 ml por embalagem, todos dentro de saco plástico transparente de 1 litro
+• Isqueiros e fósforos: apenas 1 isqueiro comum na bagagem de mão ou no bolso; proibido no despachado
+• Power banks: apenas na bagagem de mão, máximo 100 Wh sem aprovação e entre 100-160 Wh com aprovação da companhia
+• Instrumentos musicais: permitidos como bagagem de mão se couberem no compartimento superior; caso contrário, deve-se adquirir assento adicional
+• Artigos esportivos: esquis, pranchas e tacos de golfe podem ser despachados mediante taxa específica
+
+================================================================================
+2. DOCUMENTAÇÃO PARA VIAGEM
+================================================================================
+
+A documentação exigida varia conforme o destino, a nacionalidade do passageiro e o tipo de viagem. A responsabilidade pela apresentação de documentação válida é inteiramente do passageiro. A agência deve sempre orientar e verificar a situação documental antes da emissão do bilhete.
+
+=== 2.1 VOOS DOMÉSTICOS NO BRASIL ===
+
+Para voos dentro do território brasileiro, passageiros adultos (18 anos ou mais) devem apresentar um dos documentos abaixo, em versão original física ou digital (e-título, CNH digital):
+• RG (Carteira de Identidade) — emitido há no máximo 10 anos a partir de 2023 (nova regra ANAC)
+• CNH (Carteira Nacional de Habilitação) — dentro do prazo de validade
+• Passaporte brasileiro — dentro do prazo de validade
+• Carteira de trabalho (CTPS) — versão física com foto
+• Carteira funcional de órgãos públicos com força de RG
+• Certificado Militar (para homens em situação regular com as obrigações militares)
+
+Para menores de 18 anos em voos domésticos:
+• Acompanhados de ambos os pais: RG ou certidão de nascimento do menor
+• Acompanhados de um dos pais: RG ou certidão de nascimento + autorização notariada do outro responsável
+• Acompanhados de terceiros: RG ou certidão de nascimento + autorização notariada de ambos os pais ou responsável legal
+• Desacompanhados: autorização notariada de ambos os responsáveis + serviço de menor desacompanhado solicitado à companhia com antecedência mínima de 72 horas
+
+=== 2.2 VOOS INTERNACIONAIS — AMÉRICA DO SUL ===
+
+Para viagens entre países do Mercosul e associados, brasileiros podem utilizar apenas o RG em alguns destinos. Porém, recomenda-se sempre o uso do passaporte para evitar contratempos em fronteiras ou escalas.
+
+TABELA — Documentação América do Sul:
+- Argentina: RG ou Passaporte | Visto: Não | RG deve ter foto clara e dados legíveis
+- Uruguai: RG ou Passaporte | Visto: Não
+- Chile: RG ou Passaporte | Visto: Não
+- Paraguai: RG ou Passaporte | Visto: Não
+- Bolívia: Passaporte | Visto: Não (até 90 dias) | RG não é aceito
+- Peru: Passaporte | Visto: Não (até 183 dias) | RG não é aceito
+- Colômbia: Passaporte | Visto: Não (até 180 dias) | RG não é aceito
+- Venezuela: Passaporte | Visto: Não (até 90 dias)
+- Equador: Passaporte | Visto: Não (até 90 dias)
+
+=== 2.3 VOOS INTERNACIONAIS — AMÉRICA DO NORTE E EUROPA ===
+
+TABELA — Documentação EUA, Canadá, Europa:
+- EUA: Passaporte (válido 6 meses além da viagem) | ESTA obrigatório | 90 dias | Autorização ESTA: USD 21, válida 2 anos
+- Canadá: Passaporte | eTA obrigatório | 6 meses | eTA: CAD 7, válido 5 anos
+- México: Passaporte | Visto: Não | 180 dias | Formulário migratório obrigatório na chegada
+- Portugal: Passaporte | Visto: Não (Schengen) | 90 dias em 180 | Seguro viagem recomendado
+- Espanha: Passaporte | Visto: Não (Schengen) | 90 dias em 180 | Comprovante de meios financeiros
+- França: Passaporte | Visto: Não (Schengen) | 90 dias em 180
+- Itália: Passaporte | Visto: Não (Schengen) | 90 dias em 180
+- Alemanha: Passaporte | Visto: Não (Schengen) | 90 dias em 180
+- Reino Unido: Passaporte | ETA obrigatório (desde jan/2024) | 6 meses | ETA: GBP 10
+
+Atenção: As regras de visto podem mudar sem aviso prévio. Consulte sempre o site oficial da embaixada ou consulado do país de destino antes de emitir qualquer bilhete internacional. A agência não se responsabiliza por negativas de embarque por documentação irregular.
+
+=== 2.4 VALIDADE DO PASSAPORTE ===
+
+A maioria dos países exige que o passaporte tenha validade mínima de 6 meses além da data de retorno prevista. Alguns países exigem validade mínima de 3 meses. Passaportes com menos de 6 meses de validade podem ser recusados no embarque mesmo que tecnicamente válidos.
+
+Procedimento para renovação no Brasil: O passaporte brasileiro pode ser solicitado pela Polícia Federal mediante agendamento online. O prazo de emissão varia entre 6 e 10 dias úteis em condições normais, podendo ser solicitado em caráter de urgência (entrega em 24 horas) com taxa adicional.
+
+================================================================================
+3. CHECK-IN E EMBARQUE
+================================================================================
+
+=== 3.1 MODALIDADES DE CHECK-IN ===
+
+O check-in é o processo de confirmação da presença do passageiro no voo e seleção ou confirmação do assento. Existem quatro modalidades principais:
+
+TABELA — Modalidades:
+- Online (site/app): Abertura 48h antes | Encerramento 1h–2h antes (doméstico) / 3h antes (internacional) | LATAM, GOL, Azul, maioria das internacionais
+- Quiosque (aeroporto): Abertura 3h antes | Encerramento 1h antes (doméstico) / 2h30 antes (internacional) | Principais aeroportos brasileiros
+- Balcão (aeroporto): Abertura 3h antes | Encerramento 45min antes (doméstico) / 2h antes (internacional) | Todos os aeroportos
+- Automático (App): Configurável | Varia por companhia | GOL (Check-in Express), Azul
+
+=== 3.2 PRAZOS DE APRESENTAÇÃO NO AEROPORTO ===
+
+TABELA — Prazos por tipo de voo:
+- Doméstico sem bagagem: Apresentação 1h antes | Despacho bagagem — | Embarque 30 min antes
+- Doméstico com bagagem: Apresentação 1h30 antes | Despacho bagagem 45 min antes | Embarque 30 min antes
+- Internacional (América do Sul): Apresentação 2h antes | Despacho bagagem 1h30 antes | Embarque 45 min antes
+- Internacional (EUA, Europa): Apresentação 3h antes | Despacho bagagem 2h antes | Embarque 1h antes
+- Internacional (Ásia, Oceania): Apresentação 3h antes | Despacho bagagem 2h antes | Embarque 1h antes
+
+Atenção: Os horários de fechamento de portão são rigorosos. Passageiros que chegarem ao portão após o fechamento perderão o voo e estão sujeitos às regras tarifárias da passagem adquirida para remarcação ou reembolso.
+
+=== 3.3 SELEÇÃO DE ASSENTOS ===
+
+A seleção de assentos pode ser gratuita ou paga dependendo da classe tarifária e da companhia. Em geral, assentos com espaço extra para pernas (exit row, primeira fileira) e assentos na parte dianteira da aeronave são cobrados à parte mesmo em tarifas que incluem seleção gratuita.
+
+• Assentos standard (meio da aeronave): gratuitos nas tarifas Flex e superiores; R$ 30 a R$ 80 nas tarifas básicas
+• Assentos preferenciais (fileiras frontais): R$ 60 a R$ 180 dependendo do trecho
+• Exit row e espaço extra para pernas: R$ 80 a R$ 350 dependendo da aeronave e trecho
+• Assento de corredor ou janela em tarifa básica: R$ 30 a R$ 60
+
+================================================================================
+4. REMARCAÇÃO E CANCELAMENTO
+================================================================================
+
+As regras de remarcação e cancelamento são definidas pela classe tarifária adquirida e pela companhia aérea. Desde a resolução ANAC n° 400/2016 e suas atualizações, passageiros têm direitos garantidos por lei que se sobrepõem às políticas das companhias em alguns cenários.
+
+=== 4.1 REGRAS POR CLASSE TARIFÁRIA (COMPANHIAS DOMÉSTICAS) ===
+
+TABELA — Regras por Tarifa:
+- Light/Basic/Promo: Remarcação permitida | Taxa R$ 250–R$ 450 + diferença tarifária | Cancelamento não permitido (crédito parcial) | Prazo sem custo: 24h após compra (se > 7 dias antes do voo)
+- Econômica/Plus: Remarcação permitida | Taxa R$ 150–R$ 300 + diferença tarifária | Cancelamento permitido com multa 30% | Prazo sem custo: 24h após compra
+- Flex/Top: Remarcação gratuita (1 vez) | Taxa gratuita (diferença tarifária pode ser cobrada) | Reembolso integral | Prazo sem custo: a qualquer momento
+- Executiva: Remarcação gratuita | Taxa gratuita | Reembolso integral | Prazo sem custo: a qualquer momento
+
+=== 4.2 DIREITOS DO PASSAGEIRO (RESOLUÇÃO ANAC 400/2016) ===
+
+Independentemente da tarifa adquirida, a legislação brasileira garante:
+• Cancelamento gratuito em até 24 horas após a compra, desde que a viagem ocorra com pelo menos 7 dias de antecedência
+• Reembolso integral do valor pago caso o voo seja cancelado pela companhia aérea
+• Reacomodação gratuita em caso de overbooking ou cancelamento por parte da companhia
+• Assistência material (alimentação, comunicação, hospedagem) em atrasos superiores a 2h, 4h e 24h respectivamente
+• Reembolso ou reacomodação em caso de atraso superior a 4 horas
+• Indenização por danos materiais e morais em casos de descumprimento contratual comprovado
+
+=== 4.3 PROCEDIMENTO DE REMARCAÇÃO VIA AGÊNCIA ===
+
+Agências credenciadas podem realizar remarcações diretamente via GDS (Amadeus, Sabre, Galileo) ou pelos portais das companhias. O processo padrão:
+1. Verificar a elegibilidade da tarifa para remarcação (código tarifário no bilhete)
+2. Consultar disponibilidade na nova data desejada pelo passageiro
+3. Calcular a diferença tarifária e a taxa de remarcação aplicável
+4. Comunicar o passageiro sobre os custos antes de confirmar qualquer alteração
+5. Emitir o novo bilhete (void e reemissão ou change) e enviar confirmação ao passageiro
+6. Registrar a alteração no sistema de back-office da agência
+
+================================================================================
+5. REEMBOLSOS
+================================================================================
+
+O processo de reembolso varia conforme a forma de pagamento original, a política da companhia aérea e a tarifa adquirida. Agências têm responsabilidade de orientar o passageiro e acompanhar o processo.
+
+=== 5.1 PRAZOS DE REEMBOLSO POR COMPANHIA ===
+
+TABELA — Prazos de reembolso:
+- LATAM: Cartão 7 dias úteis | PIX/TED 5 dias úteis | Boleto 10 dias úteis | Crédito na companhia Imediato
+- GOL: Cartão 7 dias úteis | PIX/TED 3 dias úteis | Boleto 10 dias úteis | Crédito na companhia Imediato
+- Azul: Cartão 7 dias úteis | PIX/TED 5 dias úteis | Boleto 10 dias úteis | Crédito na companhia Imediato
+- American Airlines: Cartão 7 dias úteis | PIX/TED — | Boleto — | Crédito na companhia Imediato (milhas)
+- Copa Airlines: Cartão 10 dias úteis | PIX/TED 5 dias úteis | Boleto — | Crédito na companhia Imediato
+- Air France/KLM: Cartão 10 dias úteis | PIX/TED — | Boleto — | Crédito na companhia Imediato
+
+Os prazos acima são contados a partir da confirmação do pedido de reembolso pela companhia. Em períodos de alta demanda (feriados, greves) os prazos podem ser estendidos.
+
+=== 5.2 TAXAS DE REEMBOLSO ===
+
+TABELA — Taxas por antecedência:
+- Mais de 30 dias antes: Light/Promo multa 30% + taxas | Standard multa 20% | Flex sem multa
+- Entre 8 e 30 dias antes: Light/Promo multa 40% + taxas | Standard multa 30% | Flex sem multa
+- Entre 3 e 7 dias antes: Light/Promo multa 50% + taxas | Standard multa 40% | Flex multa 10%
+- Menos de 72h antes: Light/Promo sem reembolso | Standard multa 50% | Flex multa 20%
+- No dia do voo (no-show): Light/Promo sem reembolso | Standard sem reembolso (taxas apenas) | Flex multa 30%
+
+================================================================================
+6. ITENS ESPECIAIS E RESTRIÇÕES
+================================================================================
+
+=== 6.1 ANIMAIS DE ESTIMAÇÃO ===
+
+O transporte de animais de estimação é permitido pela maioria das companhias mediante solicitação prévia e pagamento de taxa específica. As regras variam significativamente entre companhias e destinos.
+
+TABELA — Transporte de animais:
+- LATAM: Cabine até 10 kg (pet + caixa) | Porão acima de 10 kg | Doméstico R$ 150 | Internacional USD 75–USD 125
+- GOL: Cabine até 10 kg (pet + caixa) | Porão acima de 10 kg | Doméstico R$ 150 | Internacional USD 75
+- Azul: Cabine até 10 kg (pet + caixa) | Porão acima de 10 kg | Doméstico R$ 150 | Internacional USD 100
+- American: Cabine até 9 kg (pet + caixa) | Porão acima de 9 kg | Doméstico USD 125 | Internacional USD 125
+
+Documentação exigida para animais: carteira de vacinação atualizada (vacina antirrábica obrigatória), atestado de saúde emitido por médico veterinário com no máximo 10 dias de antecedência. Para viagens internacionais, verificar exigências sanitárias do país de destino.
+
+=== 6.2 EQUIPAMENTOS ESPORTIVOS ===
+
+TABELA — Equipamentos esportivos:
+- Bicicleta: Porão (caixa específica) | Taxa R$ 150–R$ 250 | Limite 30 kg
+- Prancha de surfe: Porão (capa protetora) | Taxa R$ 100–R$ 200 | Limite 25 kg
+- Esqui/snowboard: Porão (bag específica) | Taxa R$ 100–R$ 200 | Limite 25 kg
+- Tacos de golfe: Porão (bag de golfe) | Taxa R$ 100–R$ 180 | Limite 25 kg
+- Equipamento de mergulho: Porão (sem cilindros de ar) | Taxa R$ 80–R$ 150 | Limite 25 kg
+- Arco e flecha: Porão (case rígido) | Taxa R$ 100–R$ 180 | Limite 25 kg
+
+================================================================================
+7. PASSAGEIROS COM NECESSIDADES ESPECIAIS
+================================================================================
+
+Todas as companhias aéreas são obrigadas por lei a oferecer assistência especial a passageiros com deficiência, mobilidade reduzida, gestantes, idosos acima de 60 anos e menores desacompanhados. A solicitação deve ser feita no momento da reserva ou com antecedência mínima de 48 horas.
+
+=== 7.1 CATEGORIAS DE ASSISTÊNCIA ESPECIAL (CÓDIGOS SSR) ===
+
+No sistema GDS, a assistência especial é solicitada via códigos SSR (Special Service Request):
+
+TABELA — Códigos SSR:
+- WCHR: Cadeira de rodas até a aeronave (pode caminhar a bordo) | Antecedência 48 horas
+- WCHS: Cadeira de rodas até o assento (não pode subir escadas) | Antecedência 48 horas
+- WCHC: Cadeira de rodas até o assento (completamente imóvel) | Antecedência 48 horas
+- BLND: Passageiro com deficiência visual | Antecedência 48 horas
+- DEAF: Passageiro com deficiência auditiva | Antecedência 48 horas
+- MEDA: Condição médica — requer formulário MEDIF | Antecedência 72 horas
+- OXYG: Necessidade de oxigênio a bordo | Antecedência 72 horas
+- UMNR: Menor desacompanhado (5 a 14 anos) | Antecedência 72 horas
+- PRGN: Gestante acima de 28 semanas | Antecedência 48 horas
+- STRC: Passageiro em maca | Antecedência 72 horas + aprovação médica
+
+=== 7.2 GESTANTES ===
+
+TABELA — Regras para gestantes:
+- Até 28 semanas: Nenhuma exigência documental | Viagem liberada normalmente
+- 28 a 35 semanas: Atestado médico com autorização | Recomendado para voos > 4h
+- 36 semanas ou mais: Proibido na maioria das companhias | Verificar política individual da companhia
+- Gestação de alto risco (qualquer semana): Formulário MEDIF + aprovação médica da companhia | Obrigatório
+
+================================================================================
+8. PROGRAMAS DE FIDELIDADE
+================================================================================
+
+Os programas de fidelidade permitem ao passageiro acumular milhas ou pontos a cada voo realizado, os quais podem ser resgatados para emissão de passagens, upgrades, produtos e serviços.
+
+TABELA — Programas por companhia:
+- LATAM: Programa LATAM Pass | Moeda Pontos | Validade 24 meses (com movimentação) | Elite Black/Black Signature
+- GOL: Programa Smiles | Moeda Milhas | Validade 24 meses (com movimentação) | Elite Prata/Ouro/Diamante
+- Azul: Programa TudoAzul | Moeda Pontos | Validade 24 meses (com movimentação) | Elite Prata/Ouro/Diamante
+- American: Programa AAdvantage | Moeda Milhas | Validade 18 meses (com atividade) | Elite Gold/Platinum/Executive Platinum
+- Air France/KLM: Programa Flying Blue | Moeda Milhas | Validade 24 meses (com atividade) | Elite Silver/Gold/Platinum
+- Copa: Programa ConnectMiles | Moeda Milhas | Validade 36 meses (com atividade) | Elite Silver/Gold/Presidential Platinum
+
+================================================================================
+9. CONEXÕES E ESCALAS
+================================================================================
+
+Voos com conexão exigem atenção especial quanto aos prazos mínimos de conexão (MCT — Minimum Connection Time), regras de trânsito, necessidade de novo check-in e obrigações documentais intermediárias.
+
+=== 9.1 TEMPOS MÍNIMOS DE CONEXÃO (MCT) ===
+
+TABELA — MCT por aeroporto (em minutos):
+- GRU (São Paulo): Dom>Dom 45 | Int>Dom 60 | Dom>Int 90 | Int>Int 60
+- CGH (São Paulo): Dom>Dom 45 | Int>Dom — | Dom>Int — | Int>Int —
+- GIG (Rio de Janeiro): Dom>Dom 45 | Int>Dom 60 | Dom>Int 90 | Int>Int 60
+- BSB (Brasília): Dom>Dom 45 | Int>Dom 60 | Dom>Int 90 | Int>Int 60
+- JFK (Nova York): Int>Int 90
+- MIA (Miami): Int>Int 75
+- LHR (Londres): Int>Int 90
+- CDG (Paris): Int>Int 75
+- LIS (Lisboa): Int>Int 60
+
+Recomendação: sempre respeite os MCTs oficiais e acrescente uma margem de segurança de 30 a 45 minutos em aeroportos com terminais múltiplos (GRU, JFK, LHR) para evitar perda de conexão.
+
+=== 9.2 RESPONSABILIDADE EM CASO DE PERDA DE CONEXÃO ===
+
+• Bilhete único (interline ou codeshare): a companhia é responsável pela reacomodação sem custo ao passageiro, incluindo alimentação e hospedagem se necessário
+• Bilhetes separados (two PNRs): o passageiro assume o risco. A agência deve alertar o cliente sobre essa condição no momento da venda
+• Perda por culpa do passageiro (atraso no check-in, problemas alfandegários): o passageiro é responsável pelos custos de reacomodação
+• Perda por atraso operacional da companhia: a companhia é responsável, mesmo em bilhetes separados se o atraso for do voo anterior
+
+================================================================================
+10. RESPONSABILIDADES E CONTATOS ÚTEIS
+================================================================================
+
+=== 10.1 CANAIS DE ATENDIMENTO DAS COMPANHIAS ===
+
+TABELA — Contatos:
+- LATAM: 0800 570 5700 | WhatsApp disponível | www.latam.com
+- GOL: 0300 115 2121 | Chat no site/app | www.voegol.com.br
+- Azul: 4003 1118 (cap) / 0800 887 1118 | WhatsApp disponível | www.voeazul.com.br
+- American Airlines: +1 800 433 7300 | Chat no site | www.aa.com
+- Copa Airlines: 0800 891 2672 | Chat no site | www.copaair.com
+- Air France: 4003 5712 | Chat no site | www.airfrance.com.br
+- TAP Air Portugal: 4003 5827 | Chat no site | www.flytap.com
+
+=== 10.2 ÓRGÃOS REGULATÓRIOS E DE DEFESA DO CONSUMIDOR ===
+
+• ANAC (Agência Nacional de Aviação Civil): www.anac.gov.br | 163 (central de atendimento)
+• PROCON SP: www.procon.sp.gov.br | 151
+• Consumidor.gov.br: plataforma federal de reclamações — www.consumidor.gov.br
+• SENACON (Secretaria Nacional do Consumidor): www.justica.gov.br/senacon
+
+================================================================================
+AVISO
+================================================================================
+
+Este documento é de uso interno e para parceiros credenciados da Blis AI. As informações aqui contidas são baseadas em dados de janeiro de 2025 e estão sujeitas a alteração pelas companhias aéreas sem aviso prévio. Sempre consulte as fontes oficiais para confirmação.
+
+Blis AI — Manual de Políticas de Viagem v2.1 | Janeiro 2025
