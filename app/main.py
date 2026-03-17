@@ -117,28 +117,38 @@ async def chat_stream(
     return EventSourceResponse(_stream_events(graph, request))
 
 
+async def _check_redis() -> str:
+    import redis.asyncio as aioredis
+
+    r = aioredis.from_url(settings.redis_url)
+    try:
+        await r.ping()
+        return "ok"
+    finally:
+        await r.aclose()
+
+
+async def _check_postgres() -> str:
+    import psycopg
+
+    dsn = settings.postgres_url.replace("postgresql+psycopg://", "postgresql://")
+    async with await psycopg.AsyncConnection.connect(dsn, autocommit=True) as conn:
+        await conn.execute("SELECT 1")
+    return "ok"
+
+
 @app.get("/health", response_model=HealthResponse)
 async def health() -> HealthResponse:
     redis_status = "unavailable"
     postgres_status = "unavailable"
 
     try:
-        import redis.asyncio as aioredis
-
-        r = aioredis.from_url(settings.redis_url)
-        await r.ping()
-        redis_status = "ok"
-        await r.aclose()
+        redis_status = await _check_redis()
     except Exception:
         logger.warning("health_redis_failed", exc_info=True)
 
     try:
-        import psycopg
-
-        dsn = settings.postgres_url.replace("postgresql+psycopg://", "postgresql://")
-        async with await psycopg.AsyncConnection.connect(dsn, autocommit=True) as conn:
-            await conn.execute("SELECT 1")
-        postgres_status = "ok"
+        postgres_status = await _check_postgres()
     except Exception:
         logger.warning("health_postgres_failed", exc_info=True)
 
